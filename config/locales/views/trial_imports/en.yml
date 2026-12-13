@@ -1,0 +1,7 @@
+---
+en:
+  trial_imports:
+    create:
+      imported: Your trial records have been transferred.
+      imported_as_finished: You already have a walk in progress, so your trial records were transferred as finished.
+      failed: Your trial records could not be transferred.

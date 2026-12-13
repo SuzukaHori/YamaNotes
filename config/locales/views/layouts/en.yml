@@ -6,6 +6,9 @@ en:
       privacy: Privacy Policy
       switch_to_japanese: 日本語
       feedback: Feedback
+    guest_banner:
+      message: You are trying YamaNotes as a guest. Your records are saved only on this device and will be deleted after %{days} days of inactivity.
+      login_with_google: Log in with Google to keep your records
     header:
       logout: Log out
       logout_confirm: Are you sure you want to log out?

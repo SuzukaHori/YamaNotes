@@ -187,6 +187,20 @@ RSpec.describe 'Arrivals', type: :request do
         expect(response).to have_http_status(:not_found)
       end
     end
+
+    context 'ログイン中のユーザーがゲストの場合' do
+      let!(:walk_user) { FactoryBot.create(:user, :guest) }
+      let!(:login_user) { walk_user }
+      let!(:arrival_params) do
+        { arrived_at: Time.current, memo: '更新済み', image: fixture_file_upload('spec/fixtures/files/sample.jpg', 'image/jpeg') }
+      end
+
+      it '画像は添付されず、メモは更新されること' do
+        patch arrival_path(arrival), params: { arrival: arrival_params }
+        expect(arrival.reload.image).not_to be_attached
+        expect(arrival.reload.memo).to eq('更新済み')
+      end
+    end
   end
 
   describe '#destroy' do

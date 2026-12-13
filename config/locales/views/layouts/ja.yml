@@ -6,6 +6,9 @@ ja:
       privacy: プライバシーポリシー
       switch_to_english: English
       feedback: フィードバック
+    guest_banner:
+      message: お試し中です。記録はこの端末にだけ保存され、%{days}日間使わないと削除されます。
+      login_with_google: Googleでログインして記録を残す
     header:
       logout: ログアウト
       logout_confirm: ログアウトします。よろしいですか？

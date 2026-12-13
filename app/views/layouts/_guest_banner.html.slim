@@ -1,0 +1,4 @@
+.bg-amber-50.border-b.border-amber-200.px-4.py-3.text-sm.text-center
+  p = t('.message', days: User::GUEST_RETENTION_PERIOD.in_days.to_i)
+  = button_to t('.login_with_google'), user_google_oauth2_omniauth_authorize_path, data: { turbo: false },
+              class: 'mt-2 font-semibold text-yamanote-green-150 underline hover:text-yamanote-green-200'

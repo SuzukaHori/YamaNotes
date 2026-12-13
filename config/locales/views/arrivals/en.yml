@@ -22,6 +22,7 @@ en:
       memo_placeholder: Getting tired! Jealous of cyclists ><
       image_alt: "Image preview at %{station_name} station"
       add_image: Add image
+      image_upload_requires_login: Log in with Google to attach images
       delete_image: Delete image
       cancel_image: Deselect image
       delete_image_confirm: Delete this image?

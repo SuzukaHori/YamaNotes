@@ -22,6 +22,7 @@ ja:
       memo_placeholder: 辛くなってきた！自転車が羨ましい><
       image_alt: "%{station_name}の画像プレビュー"
       add_image: 画像を追加
+      image_upload_requires_login: Googleでログインすると、画像を添付できます
       delete_image: 画像を削除
       cancel_image: 画像の選択を解除
       delete_image_confirm: 画像を削除しますか？

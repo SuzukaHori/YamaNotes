@@ -3,7 +3,12 @@ en:
   users:
     destroy:
       withdrawn: You have successfully withdrawn your account.
+    guest_sessions:
+      create:
+        started: Your trial has started. Your records are saved only on this device.
     omniauth_callbacks:
       failure:
         auth_failed: Authentication failed. Please try again.
       already_logged_in: You are already logged in.
+      google_oauth2:
+        guest_walk_finished: This account already has a walk in progress, so your trial walk was transferred as finished.

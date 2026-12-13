@@ -25,6 +25,7 @@ Rails.application.routes.draw do
 
   devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
   resources :users, only: [:destroy]
+  resource :guest_session, only: [:create], controller: 'users/guest_sessions'
   devise_scope :user do
     post 'logout', :to => 'devise/sessions#destroy', :as => :destroy_user_session
   end

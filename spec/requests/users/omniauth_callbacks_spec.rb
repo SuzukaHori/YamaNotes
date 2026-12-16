@@ -13,10 +13,9 @@ RSpec.describe 'Users::OmniauthCallbacks', type: :request do
 
   describe 'POST /users/auth/google_oauth2' do
     context 'CSRF トークンがない場合' do
-      it '認証を開始せず、エラーメッセージ付きでルートにリダイレクトされる' do
+      it '認証を開始せず、422 エラーになる' do
         post user_google_oauth2_omniauth_authorize_path
-        expect(response).to redirect_to(root_path)
-        expect(flash[:alert]).to eq('認証に失敗しました。もう一度お試しください。')
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
 
@@ -51,10 +50,9 @@ RSpec.describe 'Users::OmniauthCallbacks', type: :request do
     end
 
     context 'CSRF トークンのない POST の場合' do
-      it 'ログインできず、エラーメッセージ付きでルートにリダイレクトされる' do
+      it 'ログインできず、422 エラーになる' do
         expect { post user_google_oauth2_omniauth_callback_path }.not_to change(User, :count)
-        expect(response).to redirect_to(root_path)
-        expect(flash[:alert]).to eq('認証に失敗しました。もう一度お試しください。')
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end

@@ -1,6 +1,9 @@
 name: "rubocop"
 on: [push]
 
+permissions:
+  contents: read
+
 jobs:
   rubocop:
     name: rubocop

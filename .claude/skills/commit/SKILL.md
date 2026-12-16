@@ -48,8 +48,6 @@ git diff --cached
 <type>: <変更内容を一言で表す日本語の説明>
 
 <変更の背景（ユーザーから情報がある場合のみ）>
-
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 ```
 
 `type` の例: `feat`, `fix`, `chore`, `refactor`, `docs`, `test`, `style`

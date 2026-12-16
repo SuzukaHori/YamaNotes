@@ -10,7 +10,6 @@ export default class extends Controller {
     currentId: String,
   };
 
-  /* eslint-disable no-undef */
   async connect() {
     this.allStations = this.stationsValue;
     this.arrivedStations = this._setArrivedStations();

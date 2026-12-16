@@ -2,9 +2,11 @@
 
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   include Devise::Controllers::Rememberable
-  skip_before_action :verify_authenticity_token, only: %i[google_oauth2 failure]
   skip_before_action :authenticate_user!
   before_action :redirect_if_already_logged_in
+  # 認証開始の POST で CSRF トークンが不正な場合、OmniAuth は同じ POST リクエストのまま failure を呼び出す。
+  # そのとき Rails 側の検証でも例外になるため、エラーページではなく failure と同じ案内を表示する。
+  rescue_from ActionController::InvalidAuthenticityToken, with: :failure
 
   def google_oauth2
     auth = request.env['omniauth.auth']
@@ -25,7 +27,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     error = request.env['omniauth.error']
     error_type = request.env['omniauth.error.type']
 
-    Rails.logger.error "OmniAuth認証失敗: #{error.message} (Type: #{error_type})"
+    Rails.logger.error "OmniAuth認証失敗: #{error&.message} (Type: #{error_type})"
 
     flash[:alert] = t('users.omniauth_callbacks.failure.auth_failed')
     redirect_to root_path

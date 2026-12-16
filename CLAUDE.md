@@ -24,14 +24,14 @@ bin/setup
 # テスト
 bundle exec rspec
 
-# Lint (rubocop -a + slim-lint + prettier + eslint)
+# Lint (rubocop -a + slim-lint + prettier)
 bin/lint
 
 # 個別 Lint
 bundle exec rubocop -a
 bundle exec slim-lint app/views -c config/slim_lint.yml
 npm run fix    # prettier --write
-npm run lint   # prettier --check + eslint
+npm run lint   # prettier --check
 ```
 
 ## Architecture

@@ -17,6 +17,8 @@
       br
       = t('.description_line2')
     = render partial: 'shared/login_button'
+    - if !user_signed_in? && FeatureFlag.enabled?(:guest_trial)
+      = button_to t('.try_as_guest'), guest_session_path, class: 'mt-4 text-sm text-gray-500 underline hover:text-black'
   .my-8
     h2.text-lg.md:text-xl.my-1.font-pop.text-yamanote-green-150
       = image_tag 'logo_icon.svg', class: 'inline h-6 mr-1 mb-1', alt: 'YamaNotesのロゴ'

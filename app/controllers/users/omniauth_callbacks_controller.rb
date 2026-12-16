@@ -8,7 +8,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
 
   def google_oauth2
     auth = request.env['omniauth.auth']
-    @user = User.find_or_create_by(provider: auth.provider, uid: auth.uid)
+    @user = guest? ? user_from_guest(auth) : User.find_or_create_by(provider: auth.provider, uid: auth.uid)
     if @user.persisted?
       request.env['devise.mapping'] = Devise.mappings[:user]
       request.env['omniauth.auth'] = auth
@@ -18,7 +18,9 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
       session['devise.google_oauth2_data'] = request.env['omniauth.auth'].except(:extra)
     end
     set_flash_message(:notice, :success, kind: 'Google') if is_navigational_format?
-    redirect_to current_walk ? walk_path(current_walk) : new_walk_path
+    # ゲストから切り替えた場合 current_user はゲストのままのため、@user から歩行を探す
+    walk = @user.walks.find_by(active: true)
+    redirect_to walk ? walk_path(walk) : new_walk_path
   end
 
   def failure
@@ -33,8 +35,24 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
 
   private
 
+  # ゲストの記録を Google アカウントに引き継ぐ
+  # 未登録の Google アカウントなら、ゲストをそのまま Google アカウントのユーザーにする
+  def user_from_guest(auth)
+    guest_user = current_user
+    user = User.find_by(provider: auth.provider, uid: auth.uid)
+    if user
+      flash[:alert] = t('.guest_walk_finished') if current_walk && user.walks.exists?(active: true)
+      guest_user.hand_over_walks_to!(user)
+      user
+    else
+      guest_user.update(guest: false, provider: auth.provider, uid: auth.uid)
+      guest_user
+    end
+  end
+
   def redirect_if_already_logged_in
     return unless user_signed_in?
+    return if guest?
 
     alert = t('users.omniauth_callbacks.already_logged_in')
     if current_walk

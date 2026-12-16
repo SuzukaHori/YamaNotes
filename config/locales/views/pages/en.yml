@@ -145,6 +145,7 @@ en:
       feature3_title: View and edit your list
       feature3_body: You can view your recorded information in a list, and edit or delete entries. The sharing feature lets you share with others.
       cta: Let's go!
+      try_as_guest: Try it without logging in
   shared:
     login_button:
       to_dashboard: Go to dashboard

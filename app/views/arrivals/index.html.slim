@@ -7,7 +7,7 @@
       span.text-sm.text-gray-600 #{@walk.publish ? Walk.human_attribute_name(:publish) : Walk.human_attribute_name(:unpublish)}
       = link_to edit_walk_path(@walk), class: 'text-gray-400 hover:text-black'
         = icon_svg 'cog', class: 'w-5 h-5'
-- if FeatureFlag.enabled?(:image_upload)
+- if image_upload_available?
   .p-4.mb-4.text-sm.text-yellow-800.rounded-lg.bg-yellow-50 role='alert'
     p.font-bold.mb-2
       = icon_svg 'exclamation_triangle', class: 'w-5 h-5 mr-1 inline'

@@ -27,8 +27,8 @@ class ArrivalsController < ApplicationController
   end
 
   def update
-    @arrival.assign_attributes(arrival_params)
-    @arrival.attach_image(arrival_params[:image]) if arrival_params[:image]
+    @arrival.assign_attributes(arrival_params.except(:image))
+    @arrival.attach_image(arrival_params[:image]) if arrival_params[:image] && !guest?
 
     if @arrival.save
       flash.now.notice = t('arrivals.update.updated')

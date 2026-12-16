@@ -20,6 +20,8 @@ html lang=I18n.locale class='text-base-black'
     - unless current_page?(root_path)
       = render partial: 'layouts/header', cached: true
     main.pb-2.flex-1.bg-white
+      - if guest?
+        = render 'layouts/guest_banner'
       = render 'layouts/flash'
       .px-4
         = yield

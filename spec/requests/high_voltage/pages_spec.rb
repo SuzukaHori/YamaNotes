@@ -10,6 +10,12 @@ RSpec.describe 'HighVoltage::Pages', type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('トップページ')
     end
+
+    it 'CSP のヘッダーを返さない' do
+      get root_path
+
+      expect(response.headers['Content-Security-Policy-Report-Only']).to be_nil
+    end
   end
 
   describe 'GET /pages/terms' do

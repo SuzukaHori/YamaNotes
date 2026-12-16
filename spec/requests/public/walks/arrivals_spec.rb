@@ -13,6 +13,15 @@ RSpec.describe 'Public::Walks::Arrivals', type: :request do
         get_public_walk_arrivals
         expect(response).to have_http_status(:ok)
       end
+
+      it 'CSP を Report-Only で返し、インラインのスクリプトに同じ nonce を付ける' do
+        get_public_walk_arrivals
+        nonce = response.headers['Content-Security-Policy-Report-Only'][/'nonce-([^']+)'/, 1]
+
+        expect(nonce).to be_present
+        expect(response.parsed_body.css('script:not([src])').pluck('nonce')).to all(eq(nonce))
+        expect(response.headers['Content-Security-Policy']).to be_nil
+      end
     end
 
     context '非公開の歩行記録の場合' do

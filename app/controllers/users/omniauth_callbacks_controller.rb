@@ -2,7 +2,6 @@
 
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   include Devise::Controllers::Rememberable
-  skip_before_action :verify_authenticity_token, only: %i[google_oauth2 failure]
   skip_before_action :authenticate_user!
   before_action :redirect_if_already_logged_in
 

@@ -116,6 +116,11 @@ RSpec.describe Walk, type: :model do
         expect(walk).to be_invalid
         expect(walk.errors).to be_added(:user_id, :only_one_active_walk)
       end
+
+      it '作る歩行が active でなければ valid になること' do
+        walk.active = false
+        expect(walk).to be_valid
+      end
     end
 
     context '同じユーザーの active でない歩行記録が存在する場合' do

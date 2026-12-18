@@ -9,7 +9,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    ignore:
-      - dependency-name: "*"
+    groups:
+      # Rails はパッチ更新(セキュリティリリース含む)も単独の PR で受け取る
+      rails:
+        patterns:
+          - "rails"
+      # Rails 以外のパッチ更新は 1 本の PR にまとめる
+      patch-updates:
         update-types:
-          - "version-update:semver-patch"
+          - "patch"

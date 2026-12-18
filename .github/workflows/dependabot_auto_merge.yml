@@ -15,8 +15,12 @@ jobs:
         id: metadata
         uses: dependabot/fetch-metadata@v2
 
+      # Rails の更新は影響範囲が大きいため自動マージせず、手動で確認してからマージする
       - name: Auto merge patch and minor updates
-        if: steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        if: >-
+          steps.metadata.outputs.dependency-group != 'rails' &&
+          (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor')
         run: gh pr merge --auto --merge "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}

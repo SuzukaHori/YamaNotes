@@ -30,7 +30,7 @@ https://www.yamanotes.com
 ## 動作環境
 
 - Ruby 4.0.10
-- Ruby on Rails 8.1.4
+- Ruby on Rails 8.1.4.1
 - Hotwire
 
 ## 環境変数

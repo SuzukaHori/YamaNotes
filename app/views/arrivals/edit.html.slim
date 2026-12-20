@@ -15,7 +15,7 @@
             = image_tag @arrival.image,
                     class: 'rounded w-[280px]',
                     alt: t('.image_alt', station_name: @arrival.station.name_i18n)
-            div style='position:absolute; top:4px; right:4px;'
+            .absolute.top-1.right-1
               = link_to arrival_image_path(@arrival),
                   class: 'flex items-center justify-center p-1 bg-gray-50 rounded',
                   aria: { label: t('.delete_image') },
@@ -26,7 +26,7 @@
           .flex.justify-center
             .relative.inline-block
               img.rounded.my-4.hidden alt=t('.image_alt', station_name: @arrival.station.name_i18n) width='280' data-image-preview-target='preview'
-              div style='position:absolute; top:20px; right:4px;'
+              .absolute.top-5.right-1
                 = button_tag type: 'button',
                     class: 'flex items-center justify-center p-1 bg-gray-50 rounded hidden',
                     aria: { label: t('.cancel_image') },

@@ -5,7 +5,11 @@ export default class extends Controller {
   static values = { departureDate: String };
 
   connect() {
-    setInterval(() => this._displayTime(), 1000);
+    this.timer = setInterval(() => this._displayTime(), 1000);
+  }
+
+  disconnect() {
+    clearInterval(this.timer);
   }
 
   _displayTime() {

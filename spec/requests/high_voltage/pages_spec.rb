@@ -10,6 +10,15 @@ RSpec.describe 'HighVoltage::Pages', type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('トップページ')
     end
+
+    it 'CSP を Report-Only で返し、インラインのスクリプトに同じ nonce を付ける' do
+      get root_path
+      nonce = response.headers['Content-Security-Policy-Report-Only'][/'nonce-([^']+)'/, 1]
+
+      expect(nonce).to be_present
+      expect(response.parsed_body.css('script:not([src])').pluck('nonce')).to all(eq(nonce))
+      expect(response.headers['Content-Security-Policy']).to be_nil
+    end
   end
 
   describe 'GET /pages/terms' do

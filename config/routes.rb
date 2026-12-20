@@ -26,7 +26,7 @@ Rails.application.routes.draw do
   devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
   resources :users, only: [:destroy]
   devise_scope :user do
-    post 'logout', :to => 'devise/sessions#destroy', :as => :destroy_user_session
+    post 'logout', :to => 'users/sessions#destroy', :as => :destroy_user_session
   end
 
   # 以下はURLの修正に伴いリダイレクトさせているが、後に削除する

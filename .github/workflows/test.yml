@@ -19,6 +19,8 @@ jobs:
     env:
       RAILS_ENV: test
       DATABASE_URL: "postgres://rails:password@localhost:5432/rails_test"
+      # omniauth-oauth2 1.10 以降、client_id が空だと認証を始めずに失敗するため、ダミーの値を渡す
+      GOOGLE_CLIENT_ID: "dummy-client-id"
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

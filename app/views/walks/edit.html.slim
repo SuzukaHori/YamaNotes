@@ -6,9 +6,9 @@
 
   .flex.items-center
     span.pr-2 #{@walk.publish ? Walk.human_attribute_name(:publish) : Walk.human_attribute_name(:unpublish)}
-    = form_with model: @walk, class: 'inline-block', method: :patch do |f|
+    = form_with model: @walk, class: 'inline-block', method: :patch, data: { controller: 'auto-submit' } do |f|
       = f.label :publish
-        = f.check_box :publish, { class: 'sr-only peer', onchange: 'this.form.requestSubmit()' }, 'true', 'false'
+        = f.check_box :publish, { class: 'sr-only peer', data: { action: 'change->auto-submit#submit' } }, 'true', 'false'
         div class='toggle-switch cursor-pointer [&::after]:border-gray-200'
   - if !@walk.publish
     p.text-xs.text-gray-500.mt-4

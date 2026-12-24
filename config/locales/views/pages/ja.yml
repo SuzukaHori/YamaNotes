@@ -102,8 +102,11 @@ ja:
       personal_info:
         heading: 第1条（個人情報）
         collected_info_intro: 本サービスでは登録およびご利用に際して以下の情報を取得し、それらを個人情報として取り扱います。
-        google_account_info: Googleに関する情報
-        access_logs: その他本サービスへのアクセス時に生成されるログ
+        google_account_info: Googleアカウントの識別子（氏名、メールアドレスなど、ログイン時にGoogleから受け取るその他の情報は、データベースに保存しません。）
+        walk_records: 歩行の記録（駅、時刻、メモ、画像など）
+        inquiries: お問い合わせの内容
+        cookies: Cookie
+        access_logs: アクセスログ（IPアドレス、閲覧したページ、入力内容など）
       purposes_of_use:
         heading: 第2条（個人情報を収集・利用する目的）
         purposes_intro: 本サービスが個人情報を収集・利用する目的は，以下のとおりです。
@@ -127,10 +130,28 @@ ja:
         outsourcing: 本サービスが利用目的の達成に必要な範囲内において個人情報の取扱いの全部または一部を委託する場合
         business_succession: 合併その他の事由による事業の承継に伴って個人情報が提供される場合
         joint_use: 個人情報を特定の者との間で共同して利用する場合であって，その旨並びに共同して利用される個人情報の項目，共同して利用する者の範囲，利用する者の利用目的および当該個人情報の管理について責任を有する者の氏名または名称について，あらかじめ本人に通知し，または本人が容易に知り得る状態に置いた場合
+      external_services:
+        heading: 第5条（外部サービスの利用）
+        external_services_intro: 本サービスでは、以下の目的で外部サービスを利用します。その際、IPアドレスや入力内容などの情報が送信されることがあります。
+        google_analytics: 利用状況の把握（Google Analytics。Cookieを使用します。）
+        google_analytics_link: Googleによる情報の使用について
+        display: 地図やフォントの表示（MapTiler、unpkg、Google Fonts）
+        inquiries: お問い合わせの受付（Googleフォーム）
+        infrastructure: サーバーやデータベースの運用、画像の保存、エラーの調査（Fly.io、Cloudflare、Sentryなど）
+      data_deletion:
+        heading: 第6条（情報の削除）
+        deleted_on_withdrawal: 退会すると、Googleアカウントの識別子と歩行の記録をデータベースから削除します。画像ファイル、アクセスログ、外部サービスに送信された情報は、退会後も残ることがあります。
       policy_changes:
-        heading: 第5条（プライバシーポリシーの変更）
+        heading: 第7条（プライバシーポリシーの変更）
         change_without_notice: 本ポリシーの内容は，法令その他本ポリシーに別段の定めのある事項を除いて，ユーザーに通知することなく，変更することができるものとします。
         effective_upon_posting: 本サービスが別途定める場合を除いて，変更後のプライバシーポリシーは，本ウェブサイトに掲載したときから効力を生じるものとします。
+      contact:
+        heading: 第8条（運営者・お問い合わせ）
+        operator: 運営者：
+        inquiries: お問い合わせ：
+        feedback_form: フィードバックフォーム
+      established_on: 制定日：2024年4月27日
+      revised_on: 改定日：2026年12月24日
     top:
       title: トップページ
       meta_description: ヤマノートは山手線一周徒歩チャレンジを記録する無料アプリです。到着時刻の記録・地図での進捗確認・記録の共有ができます。

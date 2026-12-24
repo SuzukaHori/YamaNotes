@@ -1,0 +1,3 @@
+= turbo_stream.remove @arrival
+- if (last_arrival = @arrivals.last)
+  = turbo_stream.replace last_arrival, method: :morph, partial: 'arrivals/arrival', locals: { arrival: last_arrival, arrivals: @arrivals }

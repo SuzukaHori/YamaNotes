@@ -217,6 +217,23 @@ RSpec.describe 'Arrivals', type: :request do
           delete arrival_path(arrival)
         end.to change(Arrival, :count).by(-1)
       end
+
+      it 'HTML リクエストでは到着一覧にリダイレクトすること' do
+        delete arrival_path(arrival)
+        expect(response).to redirect_to(arrivals_path)
+      end
+
+      it 'Turbo Stream では削除した到着を取り除き、新しく最後になった到着を削除リンク付きで差し替えること' do
+        second_arrival, last_arrival = create_arrivals(walk, 2).order(:created_at).last(2)
+        delete arrival_path(last_arrival), as: :turbo_stream
+
+        node = Capybara.string(response.body)
+        expect(node).to have_css("turbo-stream[action='remove'][target='arrival_#{last_arrival.id}']", visible: :all)
+        replace_target = "arrival_#{second_arrival.id}"
+        expect(node).to have_css("turbo-stream[action='replace'][method='morph'][target='#{replace_target}']", visible: :all)
+        template_content = response.body[%r{target="#{replace_target}"><template>(.*?)</template>}m, 1]
+        expect(Capybara.string(template_content)).to have_link('削除', href: arrival_path(second_arrival))
+      end
     end
 
     context 'ログイン中のユーザーが歩行中のユーザーでない場合' do

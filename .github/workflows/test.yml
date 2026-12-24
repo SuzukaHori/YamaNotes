@@ -23,7 +23,7 @@ jobs:
       GOOGLE_CLIENT_ID: "dummy-client-id"
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install libvips
         run: sudo apt-get update && sudo apt-get install -y libvips
       - name: Install Ruby and gems
@@ -39,7 +39,7 @@ jobs:
       - name: Run tests
         run: bundle exec rspec
       - name: Upload screenshots
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: failed-screenshots

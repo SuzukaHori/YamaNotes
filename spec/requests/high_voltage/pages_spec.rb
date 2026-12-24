@@ -41,7 +41,7 @@ RSpec.describe 'HighVoltage::Pages', type: :request do
     it '取得する情報・外部サービス・問い合わせ先が表示される' do
       get page_path('privacy')
 
-      expect(response.body).to include('氏名、メールアドレス、プロフィール画像は保存しません。')
+      expect(response.body).to include('Googleアカウントの識別子')
       expect(response.body).to include('https://policies.google.com/technologies/partner-sites')
       expect(response.body).to include('運営者：', 'フィードバックフォーム', '改定日：')
     end

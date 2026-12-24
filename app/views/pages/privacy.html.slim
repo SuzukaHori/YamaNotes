@@ -10,6 +10,7 @@
   ol.list-decimal.pl-6
     li = t('.personal_info.google_account_info')
     li = t('.personal_info.walk_records')
+    li = t('.personal_info.inquiries')
     li = t('.personal_info.cookies')
     li = t('.personal_info.access_logs')
 
@@ -48,11 +49,9 @@
       = t('.external_services.google_analytics')
       =< link_to t('.external_services.google_analytics_link'), 'https://policies.google.com/technologies/partner-sites',
                 target: '_blank', rel: 'noopener', class: 'text-blue-600 hover:underline'
-    li = t('.external_services.maptiler')
-    li = t('.external_services.asset_delivery')
-    li = t('.external_services.cloudflare')
-    li = t('.external_services.fly')
-    li = t('.external_services.sentry')
+    li = t('.external_services.display')
+    li = t('.external_services.inquiries')
+    li = t('.external_services.infrastructure')
 
   h3.text-base.my-4.p-1.border-b-2.text-base.border-b-2 = t('.data_deletion.heading')
   p = t('.data_deletion.deleted_on_withdrawal')

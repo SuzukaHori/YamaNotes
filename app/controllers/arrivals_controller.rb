@@ -18,7 +18,7 @@ class ArrivalsController < ApplicationController
   def edit; end
 
   def create
-    @arrival = current_walk.arrivals.new(**arrival_params, arrived_at: Time.current)
+    @arrival = current_walk.arrivals.new(**arrival_params.except(:image), arrived_at: Time.current)
     if @arrival.save
       redirect_to @arrival
     else
@@ -27,7 +27,7 @@ class ArrivalsController < ApplicationController
   end
 
   def update
-    @arrival.assign_attributes(arrival_params)
+    @arrival.assign_attributes(arrival_params.except(:image))
     @arrival.attach_image(arrival_params[:image]) if arrival_params[:image]
 
     if @arrival.save

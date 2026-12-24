@@ -107,6 +107,19 @@ RSpec.describe 'Arrivals', type: :request do
       end
     end
 
+    context '画像が送られた場合' do
+      let!(:arrival_params) do
+        { station_id: 2, image: fixture_file_upload('spec/fixtures/files/sample.jpg', 'image/jpeg') }
+      end
+
+      it '到着記録は作成されるが、画像は添付されないこと' do
+        expect do
+          post arrivals_path, params: { arrival: arrival_params }
+        end.to change(Arrival, :count).by(1)
+        expect(arrival.image).not_to be_attached
+      end
+    end
+
     context '不正なパラメーターの場合' do
       let!(:arrival_params) { { station_id: 0, arrived_at: Time.current } }
 

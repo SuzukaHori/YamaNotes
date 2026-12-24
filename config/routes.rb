@@ -23,6 +23,10 @@ Rails.application.routes.draw do
     end
   end
 
+  # ログインせずに試せるお試し画面。記録はブラウザの localStorage にだけ保存する
+  resource :trial, only: [:show]
+  resource :trial_import, only: [:create]
+
   devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }
   resources :users, only: [:destroy]
   devise_scope :user do

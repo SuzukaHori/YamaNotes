@@ -149,6 +149,8 @@ en:
     login_button:
       to_dashboard: Go to dashboard
       login_with_google: Log in with Google
+      privacy_note: Free to use. We do not store your name or email address.
+      withdrawal_note: You can delete your account and all your records at any time.
       terms: Terms of Service
       privacy: Privacy Policy
       consent_prefix: "By logging in, you agree to our "

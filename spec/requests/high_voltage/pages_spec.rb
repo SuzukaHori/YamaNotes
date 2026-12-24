@@ -11,6 +11,13 @@ RSpec.describe 'HighVoltage::Pages', type: :request do
       expect(response.body).to include('トップページ')
     end
 
+    it 'ログインボタンの近くに、保存しない情報と退会の説明が表示される' do
+      get root_path
+
+      expect(response.body).to include('無料で使えます。氏名やメールアドレスは保存しません。')
+      expect(response.body).to include('いつでも退会でき、記録はすべて削除されます。')
+    end
+
     it 'CSP を強制で返し、インラインのスクリプトに同じ nonce を付ける' do
       get root_path
       nonce = response.headers['Content-Security-Policy'][/'nonce-([^']+)'/, 1]

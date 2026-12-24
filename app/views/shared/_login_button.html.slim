@@ -3,6 +3,10 @@
 - else
   = button_to user_google_oauth2_omniauth_authorize_path, data: { turbo: false }, class: 'btn-primary px-12' do
     = t('.login_with_google')
+  p.mt-2.text-xs
+    = t('.privacy_note')
+    br
+    = t('.withdrawal_note')
   .mt-2
     p class='text-[10px]'
       = link_to t('.terms'), page_path('terms'), class: 'text-blue-600 hover:underline'

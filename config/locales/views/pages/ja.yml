@@ -149,6 +149,8 @@ ja:
     login_button:
       to_dashboard: ダッシュボードへ
       login_with_google: Googleでログイン
+      privacy_note: 無料で使えます。氏名やメールアドレスは保存しません。
+      withdrawal_note: いつでも退会でき、記録はすべて削除されます。
       terms: 利用規約
       privacy: プライバシーポリシー
       consent_prefix: に

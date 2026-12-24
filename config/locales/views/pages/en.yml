@@ -102,8 +102,10 @@ en:
       personal_info:
         heading: Article 1 (Personal Information)
         collected_info_intro: The Service collects the following information upon registration and use, and handles it as personal information.
-        google_account_info: Information related to Google
-        access_logs: Other logs generated when accessing the Service
+        google_account_info: Google account identifier (a number used to recognize the logged-in user). We do not store your name, email address, or profile picture.
+        walk_records: Walk records (information registered by the User, such as stations, arrival times, notes, and images)
+        cookies: Cookies (used to keep you logged in and to understand how the Service is used)
+        access_logs: Logs generated when accessing the Service (such as IP address, browser type, pages viewed, and error information)
       purposes_of_use:
         heading: Article 2 (Purpose of Collecting and Using Personal Information)
         purposes_intro: The purposes for which the Service collects and uses personal information are as follows.
@@ -127,10 +129,30 @@ en:
         outsourcing: When the Service entrusts all or part of the handling of personal information to the extent necessary to achieve the purpose of use
         business_succession: When personal information is provided in connection with business succession due to merger or other reasons
         joint_use: When personal information is jointly used with a specific party, and the individual has been notified in advance or placed in a readily accessible state regarding the fact of joint use, the items of personal information jointly used, the scope of joint users, the purpose of use by such users, and the name or title of the person responsible for managing the personal information
+      external_services:
+        heading: Article 5 (Use of External Services)
+        external_services_intro: The Service uses the following external services. Information such as your IP address and browser type may be sent to them.
+        google_analytics: "Google Analytics (Google): Used to understand and improve how the Service is used. It uses cookies to collect information such as the pages you view."
+        google_analytics_link: How Google uses information
+        maptiler: "MapTiler: Used to display maps."
+        asset_delivery: "Google Fonts (Google) and unpkg: Used to load fonts and files needed to display maps."
+        cloudflare: "Cloudflare R2 (Cloudflare): Used to store images attached to arrival records."
+        fly: "Fly.io: Used to run the servers of the Service."
+        sentry: "Sentry: Used to investigate errors and performance."
+      data_deletion:
+        heading: Article 6 (Deletion of Information)
+        deleted_on_withdrawal: Users may delete their account at any time. When an account is deleted, the stored Google account identifier and walk records (including notes and images) are deleted.
       policy_changes:
-        heading: Article 5 (Changes to Privacy Policy)
+        heading: Article 7 (Changes to Privacy Policy)
         change_without_notice: The content of this Policy may be changed without notice to Users, except as otherwise provided by law or this Policy.
         effective_upon_posting: Unless otherwise specified by the Service, the revised Privacy Policy shall take effect when posted on this website.
+      contact:
+        heading: Article 8 (Operator and Contact)
+        operator: "Operator: "
+        inquiries: "Contact: "
+        feedback_form: Feedback form
+      established_on: "Established: April 27, 2024"
+      revised_on: "Last revised: December 24, 2026"
     top:
       title: Top page
       meta_description: YamaNotes is a free app to record your Yamanote Line walking challenge. Track arrival times, view progress on a map, and share your journey.

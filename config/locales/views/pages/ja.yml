@@ -102,8 +102,10 @@ ja:
       personal_info:
         heading: 第1条（個人情報）
         collected_info_intro: 本サービスでは登録およびご利用に際して以下の情報を取得し、それらを個人情報として取り扱います。
-        google_account_info: Googleに関する情報
-        access_logs: その他本サービスへのアクセス時に生成されるログ
+        google_account_info: Googleアカウントの識別子（ログインしたユーザーを見分けるための番号）。氏名、メールアドレス、プロフィール画像は保存しません。
+        walk_records: 歩行の記録（到着した駅、時刻、メモ、画像など、ユーザーが登録した情報）
+        cookies: Cookie（ログイン状態の維持と、利用状況の把握のために使用します。）
+        access_logs: 本サービスへのアクセス時に生成されるログ（IPアドレス、ブラウザの種類、閲覧したページ、エラーの情報など）
       purposes_of_use:
         heading: 第2条（個人情報を収集・利用する目的）
         purposes_intro: 本サービスが個人情報を収集・利用する目的は，以下のとおりです。
@@ -127,10 +129,30 @@ ja:
         outsourcing: 本サービスが利用目的の達成に必要な範囲内において個人情報の取扱いの全部または一部を委託する場合
         business_succession: 合併その他の事由による事業の承継に伴って個人情報が提供される場合
         joint_use: 個人情報を特定の者との間で共同して利用する場合であって，その旨並びに共同して利用される個人情報の項目，共同して利用する者の範囲，利用する者の利用目的および当該個人情報の管理について責任を有する者の氏名または名称について，あらかじめ本人に通知し，または本人が容易に知り得る状態に置いた場合
+      external_services:
+        heading: 第5条（外部サービスの利用）
+        external_services_intro: 本サービスでは、以下の外部サービスを利用しています。これらのサービスには、IPアドレスやブラウザの種類などの情報が送信されることがあります。
+        google_analytics: Google Analytics（Google）：利用状況の把握と改善のために利用します。Cookieを使って閲覧したページなどの情報を収集します。
+        google_analytics_link: Googleによる情報の使用について
+        maptiler: MapTiler：地図を表示するために利用します。
+        asset_delivery: Google Fonts（Google）・unpkg：フォントや地図の表示に必要なファイルを読み込むために利用します。
+        cloudflare: Cloudflare R2（Cloudflare）：到着の記録に添付された画像を保存するために利用します。
+        fly: Fly.io：本サービスのサーバーを運用するために利用します。
+        sentry: Sentry：エラーや動作速度の調査のために利用します。
+      data_deletion:
+        heading: 第6条（情報の削除）
+        deleted_on_withdrawal: ユーザーは、いつでも退会することができます。退会すると、保存しているGoogleアカウントの識別子と歩行の記録（メモや画像を含みます。）を削除します。
       policy_changes:
-        heading: 第5条（プライバシーポリシーの変更）
+        heading: 第7条（プライバシーポリシーの変更）
         change_without_notice: 本ポリシーの内容は，法令その他本ポリシーに別段の定めのある事項を除いて，ユーザーに通知することなく，変更することができるものとします。
         effective_upon_posting: 本サービスが別途定める場合を除いて，変更後のプライバシーポリシーは，本ウェブサイトに掲載したときから効力を生じるものとします。
+      contact:
+        heading: 第8条（運営者・お問い合わせ）
+        operator: 運営者：
+        inquiries: お問い合わせ：
+        feedback_form: フィードバックフォーム
+      established_on: 制定日：2024年4月27日
+      revised_on: 改定日：2026年12月24日
     top:
       title: トップページ
       meta_description: ヤマノートは山手線一周徒歩チャレンジを記録する無料アプリです。到着時刻の記録・地図での進捗確認・記録の共有ができます。

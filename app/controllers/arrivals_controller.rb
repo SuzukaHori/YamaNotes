@@ -38,7 +38,13 @@ class ArrivalsController < ApplicationController
   end
 
   def destroy
-    redirect_to arrivals_path if @arrival.destroy
+    return unless @arrival.destroy
+
+    @arrivals = @arrival.walk.arrivals.order(:created_at).includes(:station, image_attachment: :blob)
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to arrivals_path }
+    end
   end
 
   private

@@ -1,0 +1,78 @@
+- title t('.title')
+- set_meta_tags description: t('.description')
+
+div[data-controller='trial'
+    data-trial-stations-value=@stations.to_json(methods: :name_i18n)
+    data-trial-reset-confirm-value=t('.reset_confirm')
+    data-trial-stations-count-format-value=t('.record.stations_count')
+    data-trial-distance-format-value=t('.record.distance_text')]
+  .my-4.px-4.py-3.rounded-lg.bg-amber-50.border.border-amber-200.text-sm.text-center
+    p = t('.banner.message')
+    = button_to t('.banner.login_with_google'), user_google_oauth2_omniauth_authorize_path, data: { turbo: false },
+                class: 'mt-2 font-semibold text-yamanote-green-150 underline hover:text-yamanote-green-200'
+
+  / 歩き始める前
+  .my-6.text-center.hidden data-trial-target='start'
+    h2.font-bold.mb-4 = t('.start.heading')
+    .mb-4
+      label.mr-2 for='trial_station' = t('.start.departure_station')
+      select#trial_station.rounded-lg.border-gray-300 data-trial-target='stationSelect'
+        - @stations.each do |station|
+          option value=station.id = station.name_i18n
+    .mb-6
+      label.mr-4
+        input.mr-1.text-dark-blue-200 type='radio' name='trial_clockwise' value='true' checked=true
+        = Walk.human_attribute_name(:clockwise)
+      label
+        input.mr-1.text-bright-orange-100 type='radio' name='trial_clockwise' value='false'
+        = Walk.human_attribute_name(:counterclockwise)
+    button.btn-primary.px-12 type='button' data-action='trial#start' = t('.start.start')
+
+  / 歩行中
+  .hidden data-trial-target='walking'
+    .w-3/4.my-4.mx-auto
+      .flex.items-center
+        span.mr-2 = t('.walking.previous_station')
+        span.font-bold.text-lg data-trial-target='currentStation'
+        button.link-important.px-4.ml-auto type='button' data-action='trial#undo' data-trial-target='undoButton'
+          = t('.walking.undo')
+      .text-center.my-1
+        = icon_svg 'arrow_down', class: 'w-5 h-5 mr-2 inline'
+        span data-trial-target='distanceToNext'
+        | km
+      .flex.items-center
+        span.mr-2 = t('.walking.next_station')
+        span.font-bold.text-lg data-trial-target='nextStation'
+        button.btn-primary.px-6.ml-auto type='button' data-action='trial#arrive' = t('.walking.arrive')
+    .w-3/4.mx-auto.mb-4
+      label.block.mb-1 for='trial_memo' = t('.walking.memo')
+      textarea#trial_memo.w-full.rounded.border.border-gray-300 maxlength=250 placeholder=t('.walking.memo_placeholder') data-trial-target='memo'
+      .flex.items-center.justify-end
+        span.mr-2.text-sm.text-gray-500.hidden data-trial-target='memoSaved' = t('.walking.memo_saved')
+        button.link-important.px-4 type='button' data-action='trial#saveMemo' = t('.walking.save_memo')
+
+  / 一周完了
+  .my-4.text-center.hidden data-trial-target='finished'
+    p = t('.finished.congratulations')
+    p = t('.finished.all_walked', count: @stations.size)
+
+  div data-trial-target='map'
+
+  / ここまでの記録
+  .my-4.text-center.hidden data-trial-target='record'
+    h2.font-bold.mb-2 = t('.record.heading')
+    table.mb-4.mx-auto
+      tr
+        th.border.border-gray-400.font-normal.bg-yamanote-green-80.text-right.px-4.py-1 = t('.record.walked_stations')
+        td.border.border-gray-400.text-left.px-4.py-1 data-trial-target='stationsCount'
+      tr
+        th.border.border-gray-400.font-normal.bg-yamanote-green-80.text-right.px-4.py-1 = t('.record.walked_distance')
+        td.border.border-gray-400.text-left.px-4.py-1 data-trial-target='distance'
+    h3.font-bold.mb-2 = t('.record.arrivals')
+    ol.text-left.mx-auto.max-w-md.mb-4 data-trial-target='arrivalList'
+    template data-trial-target='arrivalTemplate'
+      li.border-b.border-gray-200.py-2
+        span.font-bold data-field='station'
+        span.ml-2.text-sm.text-gray-600 data-field='arrivedAt'
+        p.text-sm.whitespace-pre-wrap.break-all data-field='memo'
+    button.text-sm.text-gray-500.underline.hover:text-black type='button' data-action='trial#reset' = t('.record.reset')

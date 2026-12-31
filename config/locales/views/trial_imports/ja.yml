@@ -1,0 +1,7 @@
+---
+ja:
+  trial_imports:
+    create:
+      imported: お試しの記録を引き継ぎました。
+      imported_as_finished: 歩行中の記録があるため、お試しの記録は終了済みとして引き継ぎました。
+      failed: お試しの記録を引き継げませんでした。

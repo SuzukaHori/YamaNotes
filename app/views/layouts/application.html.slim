@@ -21,6 +21,8 @@ html lang=I18n.locale class='text-base-black'
       = render partial: 'layouts/header', cached: true
     main.pb-2.flex-1.bg-white
       = render 'layouts/flash'
+      - if user_signed_in?
+        div data-controller='trial-import' data-trial-import-url-value=trial_import_path
       .px-4
         = yield
     = render partial: 'layouts/footer', cached: true

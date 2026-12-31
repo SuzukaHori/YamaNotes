@@ -46,7 +46,7 @@ class Walk < ApplicationRecord
   private
 
   def active_walk_uniqueness
-    return unless user.walks.exists?(active: true)
+    return unless active && user.walks.exists?(active: true)
 
     errors.add(:user_id, :only_one_active_walk)
   end

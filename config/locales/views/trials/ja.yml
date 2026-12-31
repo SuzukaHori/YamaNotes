@@ -1,0 +1,34 @@
+---
+ja:
+  trials:
+    show:
+      title: お試し
+      description: ログインせずに、山手線一周の記録を試せる画面です。
+      reset_confirm: お試しの記録を消して、初めからやり直します。よろしいですか？
+      banner:
+        message: お試し中です。記録はこのブラウザにだけ保存されます。ブラウザのデータを消すと記録も消えます。
+        login_with_google: Googleでログインして記録を残す
+      start:
+        heading: 出発する駅と回る向きを選んでください
+        departure_station: 出発駅
+        start: はじめる
+      walking:
+        previous_station: "前の駅:"
+        next_station: "次の駅:"
+        arrive: 到着
+        undo: 取り消す
+        memo: 今いる駅のメモ
+        memo_placeholder: 辛くなってきた！自転車が羨ましい><
+        save_memo: メモを保存
+        memo_saved: 保存しました
+      finished:
+        congratulations: "おめでとうございます\U0001F389"
+        all_walked: "%{count}駅全てを歩ききりました！"
+      record:
+        heading: ここまでの記録
+        walked_stations: 歩いた駅
+        walked_distance: 歩いた距離
+        stations_count: "%{walked}駅(残り%{remaining}駅)"
+        distance_text: "約%{arrived}km(残り約%{remaining}km)"
+        arrivals: 到着の履歴
+        reset: お試しの記録を消して、初めからやり直す

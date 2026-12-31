@@ -1,0 +1,34 @@
+---
+en:
+  trials:
+    show:
+      title: Try it out
+      description: Try recording your walk around the Yamanote Line without logging in.
+      reset_confirm: Your trial records will be deleted and you will start over. Are you sure?
+      banner:
+        message: You are trying YamaNotes. Your records are saved only in this browser and will be lost if you clear your browser data.
+        login_with_google: Log in with Google to keep your records
+      start:
+        heading: Choose your departure station and direction
+        departure_station: Departure station
+        start: Start
+      walking:
+        previous_station: "Previous:"
+        next_station: "Next:"
+        arrive: Arrive
+        undo: Undo
+        memo: Note for the current station
+        memo_placeholder: Getting tired! Jealous of cyclists ><
+        save_memo: Save note
+        memo_saved: Saved
+      finished:
+        congratulations: "Congratulations\U0001F389"
+        all_walked: "You walked all %{count} stations!"
+      record:
+        heading: Your progress
+        walked_stations: Stations walked
+        walked_distance: Distance walked
+        stations_count: "%{walked} stations (%{remaining} remaining)"
+        distance_text: "About %{arrived}km (about %{remaining}km remaining)"
+        arrivals: Arrivals
+        reset: Delete trial records and start over

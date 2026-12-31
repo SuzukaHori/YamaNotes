@@ -27,6 +27,14 @@ RSpec.describe 'Users::OmniauthCallbacks', type: :request do
         expect(response).to have_http_status(:found)
         expect(response.location).to start_with('https://accounts.google.com/')
       end
+
+      it 'メールアドレスの権限は要求しない' do
+        get root_path
+        token = response.body[/name="authenticity_token" value="([^"]+)"/, 1]
+        post user_google_oauth2_omniauth_authorize_path, params: { authenticity_token: token }
+        scope = Rack::Utils.parse_query(URI.parse(response.location).query)['scope']
+        expect(scope).to eq('openid profile')
+      end
     end
   end
 
